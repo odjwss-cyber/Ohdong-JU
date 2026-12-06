@@ -1,0 +1,2943 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>표준근로계약서 · 교부 수령증 작성기 (순수 CSS 오프라인 버전)</title>
+  <style>
+    /* =========================================================================
+     * 1. Reset & Design Tokens (100% Pure Internal CSS - ZERO CDN)
+     * ========================================================================= */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #e2e8f0;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #065f46;
+      --emerald-btn: #10b981;
+      --emerald-btn-hover: #059669;
+      --danger: #e11d48;
+      --danger-hover: #be123c;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --font-ui: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      --font-doc: "AppleMyungjo", "Batang", "바탕", "NanumMyeongjo", Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 76px;
+    }
+
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+     * 2. Header & Mobile Navigation
+     * ========================================================================= */
+    .app-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .header-actions-desktop {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mobile-reset {
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-app);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.15s, opacity 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn-emerald {
+      background: var(--emerald-btn);
+      color: #ffffff;
+    }
+    .btn-emerald:hover:not(:disabled) { background: var(--emerald-btn-hover); }
+
+    .btn-secondary {
+      background: var(--bg-app);
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-muted); }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-subtle); }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .btn-danger:hover:not(:disabled) { background: var(--danger-hover); }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .select-control {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Mobile View Switcher */
+    .mobile-view-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .mobile-tab-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      background: var(--bg-surface);
+      color: var(--text-sub);
+      border: 1px solid var(--border-light);
+    }
+
+    .mobile-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* =========================================================================
+     * 3. Main Split Workspace
+     * ========================================================================= */
+    .workspace {
+      flex: 1;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    /* Left Input Panel */
+    .input-pane {
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .security-banner {
+      padding: 10px 14px;
+      background: var(--emerald-bg);
+      border-bottom: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
+      font-size: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    .wizard-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .wizard-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .btn-toggle-all {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .step-tab {
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      background: var(--bg-app);
+      color: var(--text-sub);
+    }
+
+    .step-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .form-body {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .step-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .step-heading {
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .step-heading h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .step-heading p {
+      margin: 3px 0 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .field-hint {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .input-text {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .input-text:focus {
+      background: var(--bg-surface);
+      border-color: var(--primary);
+    }
+
+    .input-text:disabled {
+      background: var(--bg-app);
+      color: var(--text-muted);
+    }
+
+    .input-with-unit {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-unit .input-text {
+      padding-right: 34px;
+    }
+
+    .input-unit {
+      position: absolute;
+      right: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .card-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label input[type="checkbox"],
+    .check-label input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--primary);
+    }
+
+    .check-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .radio-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Signature Pad Box */
+    .pad-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pad-card.pad-highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+    }
+
+    .pad-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pad-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .pad-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .sig-canvas {
+      display: block;
+      width: 100%;
+      height: 130px;
+      touch-action: none;
+      cursor: crosshair;
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    .canvas-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #94a3b8;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .export-dark-card {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .export-dark-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .wizard-footer {
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+     * 4. Right Preview Pane & Exact A4 Sheets (794px x 1123px)
+     * ========================================================================= */
+    .preview-pane {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 12px 24px 12px;
+      gap: 28px;
+    }
+
+    .preview-pane.mobile-active {
+      display: flex;
+    }
+
+    .page-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .zoom-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      font-size: 11px;
+    }
+
+    .a4-viewport {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .a4-scale-wrapper {
+      background: #ffffff;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .a4-paper {
+      width: 794px;
+      height: 1123px;
+      background: #ffffff;
+      color: #111111;
+      font-family: var(--font-doc);
+      position: relative;
+      overflow: hidden;
+      transform-origin: top left;
+    }
+
+    /* Page 1: 표준근로계약서 */
+    .a4-contract {
+      padding: 48px 68px 44px 68px;
+      font-size: 13.5px;
+      line-height: 1.56;
+      letter-spacing: -0.015em;
+    }
+
+    .doc-title-box {
+      border: 1.5px solid #111111;
+      padding: 9px 0;
+      text-align: center;
+      margin: 0 24px 20px 24px;
+    }
+
+    .doc-title-box h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-indent: 0.25em;
+    }
+
+    .doc-intro {
+      margin: 0 0 12px 0;
+      line-height: 1.75;
+    }
+
+    .doc-underline {
+      display: inline-block;
+      border-bottom: 1px solid #111111;
+      padding: 0 5px 1px 5px;
+      line-height: 1.25;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .doc-clauses {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .doc-sub {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 2px;
+    }
+
+    .doc-sub-2 {
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .doc-ins-row {
+      padding-left: 18px;
+      display: flex;
+      gap: 20px;
+      margin-top: 2px;
+    }
+
+    .doc-date-right {
+      text-align: right;
+      margin: 14px 16px 10px 0;
+      font-weight: 500;
+    }
+
+    .doc-party-block {
+      margin-bottom: 12px;
+      line-height: 1.68;
+      display: flex;
+    }
+
+    .doc-party-label {
+      width: 72px;
+      flex-shrink: 0;
+    }
+
+    .doc-party-body {
+      flex: 1;
+    }
+
+    .doc-sign-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 400px;
+    }
+
+    .doc-cctv {
+      font-size: 12px;
+      line-height: 1.55;
+      margin-top: 6px;
+    }
+
+    .doc-cctv-line2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-left: 14px;
+    }
+
+    /* Page 2: 근로계약서 교부 수령증 */
+    .a4-receipt {
+      padding: 136px 104px 120px 104px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .receipt-title {
+      text-align: center;
+      margin: 26px 0 156px 0;
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .receipt-body {
+      padding: 0 36px;
+      font-size: 20.5px;
+      line-height: 2.15;
+      letter-spacing: -0.01em;
+    }
+
+    .receipt-footer {
+      margin-top: 164px;
+      padding: 0 36px;
+      text-align: right;
+      font-size: 20.5px;
+      line-height: 1.8;
+    }
+
+    .receipt-date {
+      margin-bottom: 58px;
+      padding-right: 22px;
+    }
+
+    .receipt-sign-line {
+      padding-right: 12px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Clickable Signature Hotspots & Overlay Images */
+    .sig-hotspot {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .sig-hotspot:hover {
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    .sig-overlay {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 112px;
+      max-height: 52px;
+      object-fit: contain;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    .sig-overlay-lg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 136px;
+      max-height: 64px;
+      object-fit: contain;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    /* =========================================================================
+     * 5. Sticky Mobile Bottom Bar, Modals & Toast
+     * ========================================================================= */
+    .mobile-bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border-light);
+      padding: 10px 12px;
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-card h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    /* Fullscreen Image Export Modal */
+    .image-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .image-modal-header {
+      padding: 12px 16px;
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .image-modal-banner {
+      padding: 10px 14px;
+      background: #059669;
+      color: #ffffff;
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .image-modal-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .exported-img-card {
+      width: 100%;
+      max-width: 640px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exported-img-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .exported-img-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .exported-img-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      background: #ffffff;
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      max-width: 90vw;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* =========================================================================
+     * 6. Desktop Responsive Breakpoint (>= 1024px)
+     * ========================================================================= */
+    @media (min-width: 1024px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .brand-sub {
+        display: block;
+      }
+
+      .header-actions-desktop {
+        display: flex;
+      }
+
+      .btn-mobile-reset,
+      .mobile-view-tabs,
+      .mobile-bottom-bar {
+        display: none !important;
+      }
+
+      .workspace {
+        grid-template-columns: 440px 1fr;
+        gap: 24px;
+        padding: 20px 24px;
+        align-items: start;
+      }
+
+      .input-pane {
+        display: flex !important;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        height: calc(100vh - 100px);
+        position: sticky;
+        top: 80px;
+      }
+
+      .preview-pane {
+        display: flex !important;
+        padding: 0;
+      }
+
+      .toast {
+        bottom: 24px;
+      }
+    }
+
+    /* =========================================================================
+     * 7. Strict A4 Print CSS (@media print)
+     * ========================================================================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html, body {
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .workspace {
+        display: block !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .preview-pane {
+        display: block !important;
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .page-block {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .page-block.print-hidden {
+        display: none !important;
+      }
+
+      .page-break-after {
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+
+      .a4-viewport,
+      .a4-scale-wrapper {
+        display: block !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        overflow: hidden !important;
+      }
+
+      .a4-paper {
+        transform: none !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        page-break-inside: avoid !important;
+      }
+
+      .sig-hotspot:hover {
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">표준근로계약서 · 교부 수령증 작성기</h1>
+          <p class="brand-sub">100% 순수 CSS 오프라인 버전 · 전자서명 · A4 인쇄 및 이미지 저장</p>
+        </div>
+      </div>
+
+      <!-- Desktop Header Controls -->
+      <div class="header-actions-desktop">
+        <select id="scope-top" class="select-control" aria-label="출력 범위 선택">
+          <option value="both">계약서 + 수령증 (2장)</option>
+          <option value="contract">계약서만 (1장)</option>
+          <option value="receipt">수령증만 (1장)</option>
+        </select>
+
+        <button type="button" class="btn btn-primary" data-action="print">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>A4 인쇄 / PDF 저장</span>
+        </button>
+
+        <button type="button" class="btn btn-emerald" data-action="export-image">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>A4 이미지 저장</span>
+        </button>
+
+        <button type="button" class="btn btn-secondary" data-action="reset-open">초기화</button>
+      </div>
+
+      <!-- Mobile Quick Reset -->
+      <button type="button" class="btn-mobile-reset" data-action="reset-open">초기화</button>
+    </div>
+
+    <!-- Mobile View Switcher -->
+    <div class="mobile-view-tabs">
+      <button id="mob-tab-input" type="button" class="mobile-tab-btn active">1. 정보 입력 · 서명</button>
+      <button id="mob-tab-preview" type="button" class="mobile-tab-btn">2. A4 미리보기 · 저장</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+
+    <!-- LEFT PANEL: 5-Step Form & Signature Pads -->
+    <section id="input-pane" class="input-pane no-print">
+
+      <!-- Offline Security Notice -->
+      <div class="security-banner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-top:2px;">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <div><strong>오프라인 보안:</strong> 모든 입력 내용과 서명은 외부 서버로 전송되지 않고 현재 기기 내에서만 처리됩니다.</div>
+      </div>
+
+      <!-- Wizard Step Header -->
+      <div class="wizard-header">
+        <div class="wizard-top-row">
+          <span id="step-indicator" class="step-label">STEP 1 / 5 · 근로자 인적사항</span>
+          <button id="btn-toggle-all" type="button" class="btn-toggle-all">전체 항목 한눈에 보기</button>
+        </div>
+        <div id="step-tabs" class="step-tabs">
+          <button type="button" class="step-tab active" data-step="1">1. 근로자</button>
+          <button type="button" class="step-tab" data-step="2">2. 근무</button>
+          <button type="button" class="step-tab" data-step="3">3. 임금</button>
+          <button type="button" class="step-tab" data-step="4">4. 사업주</button>
+          <button type="button" class="step-tab" data-step="5">5. 서명</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Form -->
+      <form id="contract-form" class="form-body" autocomplete="off">
+
+        <!-- STEP 1: 근로자 인적사항 -->
+        <div id="step-1" class="step-panel">
+          <div class="step-heading">
+            <h2>1. 근로자 인적사항</h2>
+            <p>표준근로계약서와 교부 수령증에 자동으로 반영됩니다.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="emp-name" class="field-label">성명</label>
+            <input id="emp-name" type="text" class="input-text" placeholder="홍길동" />
+            <label class="check-label">
+              <input id="receipt-name-spacing" type="checkbox" checked />
+              <span>수령증 이름 자간 띄어쓰기 적용 (예: 홍 길 동)</span>
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label for="emp-phone" class="field-label">연락처</label>
+            <input id="emp-phone" type="tel" inputmode="numeric" maxlength="13" class="input-text" placeholder="010-0000-0000" />
+          </div>
+
+          <div class="field-group">
+            <label for="emp-rrn" class="field-label">
+              주민등록번호 <span class="field-hint">(숫자 입력 시 자동 하이픈)</span>
+            </label>
+            <input id="emp-rrn" type="text" inputmode="numeric" maxlength="14" class="input-text" placeholder="000000-0000000" />
+          </div>
+
+          <div class="field-group">
+            <label for="emp-address" class="field-label">주소</label>
+            <input id="emp-address" type="text" class="input-text" placeholder="서울시 용산구 ..." />
+          </div>
+        </div>
+
+        <!-- STEP 2: 계약기간 및 근무조건 -->
+        <div id="step-2" class="step-panel hidden">
+          <div class="step-heading">
+            <h2>2. 계약기간 및 근무조건</h2>
+            <p>시작일을 선택하면 종료일(1년)과 체결일·수령일이 자동 계산됩니다.</p>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="contract-start" class="field-label">계약 시작일</label>
+                <button id="btn-today" type="button" class="btn-toggle-all" style="padding:3px 7px; font-size:11px;">오늘 날짜</button>
+              </div>
+              <input id="contract-start" type="date" class="input-text" />
+            </div>
+            <div class="field-group">
+              <label for="contract-end" class="field-label">계약 종료일</label>
+              <input id="contract-end" type="date" class="input-text" />
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div class="field-label-row">
+              <label for="probation-text" class="field-label">수습기간 문구</label>
+              <label class="check-label" style="font-size:12px;">
+                <input id="include-probation" type="checkbox" checked />
+                <span>문구 포함</span>
+              </label>
+            </div>
+            <input id="probation-text" type="text" class="input-text" value="3개월은 수습기간이며, 급여는 차감하지 않고 지급합니다." />
+          </div>
+
+          <div class="field-group">
+            <label for="biz-place" class="field-label">근무장소</label>
+            <input id="biz-place" type="text" class="input-text" value="이마트24 이태원제일점 매장" />
+          </div>
+
+          <div class="field-group">
+            <label for="biz-duties" class="field-label">업무의 내용</label>
+            <input id="biz-duties" type="text" class="input-text" value="계산, 매장관리, 물품정리" />
+          </div>
+
+          <div class="card-box">
+            <span class="field-label">소정근로시간</span>
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="work-start" class="field-hint">시작 시</label>
+                <div class="input-with-unit">
+                  <input id="work-start" type="text" maxlength="5" class="input-text" value="06" />
+                  <span class="input-unit">시</span>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="work-end" class="field-hint">종료 시</label>
+                <div class="input-with-unit">
+                  <input id="work-end" type="text" maxlength="5" class="input-text" value="12" />
+                  <span class="input-unit">시</span>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="break-time" class="field-hint">휴게시간</label>
+                <label class="check-label" style="font-size:12px;">
+                  <input id="no-break" type="checkbox" />
+                  <span>휴게시간 없음</span>
+                </label>
+              </div>
+              <input id="break-time" type="text" class="input-text" value="09시 ~ 10시" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="work-days" class="field-label">근무일 / 휴일</label>
+            <input id="work-days" type="text" class="input-text" value="매주 토,일요일 2일 근무" />
+          </div>
+        </div>
+
+        <!-- STEP 3: 임금 및 사회보험 -->
+        <div id="step-3" class="step-panel hidden">
+          <div class="step-heading">
+            <h2>3. 임금 및 사회보험</h2>
+            <p>급여 금액, 상여금, 지급일, 4대 보험 및 수령증 표기를 설정합니다.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="wage-amount" class="field-label">월(일, 시간)급</label>
+            <div class="input-with-unit">
+              <input id="wage-amount" type="text" inputmode="numeric" class="input-text" value="10,500" />
+              <span class="input-unit">원</span>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div class="field-label-row">
+              <span class="field-label">상여금</span>
+              <div class="radio-inline">
+                <label class="check-label"><input type="radio" name="bonus-type" value="none" checked /> 없음</label>
+                <label class="check-label"><input type="radio" name="bonus-type" value="yes" /> 있음</label>
+              </div>
+            </div>
+            <div id="bonus-wrap" class="input-with-unit hidden">
+              <input id="bonus-amount" type="text" inputmode="numeric" class="input-text" placeholder="상여금 금액" />
+              <span class="input-unit">원</span>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div class="field-label-row">
+              <span class="field-label">기타급여 (제수당 등)</span>
+              <div class="radio-inline">
+                <label class="check-label"><input type="radio" name="other-type" value="none" checked /> 없음</label>
+                <label class="check-label"><input type="radio" name="other-type" value="yes" /> 있음</label>
+              </div>
+            </div>
+            <div id="other-wrap" class="field-row-2 hidden">
+              <input id="other-1" type="text" inputmode="numeric" class="input-text" placeholder="항목 1 (원)" />
+              <input id="other-2" type="text" inputmode="numeric" class="input-text" placeholder="항목 2 (원)" />
+              <input id="other-3" type="text" inputmode="numeric" class="input-text" placeholder="항목 3 (원)" />
+              <input id="other-4" type="text" inputmode="numeric" class="input-text" placeholder="항목 4 (원)" />
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="pay-cycle" class="field-label">임금지급 주기</label>
+              <input id="pay-cycle" type="text" class="input-text" value="매월" />
+            </div>
+            <div class="field-group">
+              <label for="pay-day" class="field-label">지급일</label>
+              <input id="pay-day" type="text" class="input-text" value="말 일" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">지급방법</span>
+            <div class="check-grid-2">
+              <label class="check-card"><input type="radio" name="pay-method" value="bank" checked /> 예금통장 입금</label>
+              <label class="check-card"><input type="radio" name="pay-method" value="direct" /> 직접지급</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">사회보험 적용여부</span>
+            <div class="check-grid-2">
+              <label class="check-card"><input id="ins-emp" type="checkbox" checked /> 고용보험</label>
+              <label class="check-card"><input id="ins-ind" type="checkbox" checked /> 산재보험</label>
+              <label class="check-card"><input id="ins-pen" type="checkbox" /> 국민연금</label>
+              <label class="check-card"><input id="ins-hlth" type="checkbox" /> 건강보험</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="receipt-sign-label" class="field-label">수령증 서명 표기</label>
+            <select id="receipt-sign-label" class="input-text">
+              <option value="(서명)" selected>(서명)</option>
+              <option value="(서명 또는 인)">(서명 또는 인)</option>
+              <option value="(인)">(인)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- STEP 4: 사업주 정보 -->
+        <div id="step-4" class="step-panel hidden">
+          <div class="step-heading">
+            <h2>4. 사업주 정보</h2>
+            <p>매장 기본 정보가 입력되어 있으며 직인 이미지를 등록할 수 있습니다.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="biz-name" class="field-label">사업체명</label>
+            <input id="biz-name" type="text" class="input-text" value="이마트24 이태원제일점" />
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="biz-phone" class="field-label">전화번호</label>
+              <input id="biz-phone" type="tel" class="input-text" value="010-2000-0264" />
+            </div>
+            <div class="field-group">
+              <label for="biz-rep" class="field-label">대표자</label>
+              <input id="biz-rep" type="text" class="input-text" value="오 동 주" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="biz-address" class="field-label">사업주 주소</label>
+            <input id="biz-address" type="text" class="input-text" value="서울시 용산구 이태원로 227" />
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="sign-date" class="field-label">계약 체결일</label>
+              <input id="sign-date" type="date" class="input-text" />
+            </div>
+            <div class="field-group">
+              <label for="receipt-date" class="field-label">수령증 날짜</label>
+              <input id="receipt-date" type="date" class="input-text" />
+            </div>
+          </div>
+
+          <div class="card-box">
+            <span class="field-label">사업주 직인(도장) 이미지</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                이미지 불러오기
+                <input id="stamp-upload" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="btn-stamp-remove" type="button" class="btn btn-secondary btn-sm hidden">직인 제거</button>
+              <span id="stamp-status" class="field-hint">등록된 직인 없음</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: 전자서명 및 저장 -->
+        <div id="step-5" class="step-panel hidden">
+          <div class="step-heading">
+            <h2>5. 전자서명 및 저장</h2>
+            <p>손가락이나 마우스로 서명한 뒤 A4 인쇄 또는 이미지로 저장하세요.</p>
+          </div>
+
+          <!-- 사업주 서명 패드 -->
+          <div id="pad-card-employer" class="pad-card">
+            <div class="pad-header">
+              <span class="pad-title">사업주 서명</span>
+              <div class="pad-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-clear="employer">지우기</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-employer" class="sig-canvas"></canvas>
+              <span id="hint-employer" class="canvas-hint">여기에 사업주 서명을 그려주세요</span>
+            </div>
+          </div>
+
+          <!-- 근로자 서명 패드 -->
+          <div id="pad-card-employee" class="pad-card">
+            <div class="pad-header">
+              <span class="pad-title">근로자 서명</span>
+              <div class="pad-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-clear="employee">지우기</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-employee" class="sig-canvas"></canvas>
+              <span id="hint-employee" class="canvas-hint">여기에 근로자 서명을 그려주세요</span>
+            </div>
+            <label class="check-label" style="font-size:12px;">
+              <input id="sync-worker-sig" type="checkbox" checked />
+              <span>근로자 서명 1회로 계약서·CCTV동의·수령증 모두 자동 적용</span>
+            </label>
+          </div>
+
+          <!-- 별도 서명 패드 (체크 해제 시) -->
+          <div id="extra-pads" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+            <div id="pad-card-cctv" class="pad-card">
+              <div class="pad-header">
+                <span class="pad-title">CCTV 동의란 서명</span>
+                <button type="button" class="btn btn-outline btn-sm" data-clear="cctv">지우기</button>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="canvas-cctv" class="sig-canvas"></canvas>
+                <span id="hint-cctv" class="canvas-hint">CCTV 동의 서명</span>
+              </div>
+            </div>
+
+            <div id="pad-card-receipt" class="pad-card">
+              <div class="pad-header">
+                <span class="pad-title">교부 수령증 서명</span>
+                <button type="button" class="btn btn-outline btn-sm" data-clear="receipt">지우기</button>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="canvas-receipt" class="sig-canvas"></canvas>
+                <span id="hint-receipt" class="canvas-hint">수령인 서명</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Export Box -->
+          <div class="export-dark-card">
+            <div class="export-dark-row">
+              <span>출력 / 저장 범위</span>
+              <select id="scope-step5" class="select-control" style="background:#fff; color:#0f172a;">
+                <option value="both">계약서 + 수령증 (2장)</option>
+                <option value="contract">계약서만 (1장)</option>
+                <option value="receipt">수령증만 (1장)</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-emerald btn-full" data-action="export-image">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>A4 이미지 저장 (오프라인 · 아이폰 추천)</span>
+            </button>
+
+            <button type="button" class="btn btn-accent btn-full" data-action="print">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>A4 인쇄 / PDF 저장</span>
+            </button>
+
+            <button type="button" class="btn btn-secondary btn-full" data-action="copy-msg" style="background:#1e293b; color:#fde68a; border-color:#334155;">
+              카톡/문자 수령확인 문구 복사
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- Wizard Footer -->
+      <div id="wizard-footer" class="wizard-footer">
+        <button id="btn-prev" type="button" class="btn btn-outline" disabled>이전</button>
+        <button id="btn-next" type="button" class="btn btn-primary">다음 단계</button>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Live A4 Preview -->
+    <section id="preview-pane" class="preview-pane">
+
+      <!-- PAGE 1: 표준근로계약서 -->
+      <div id="page-contract" class="page-block page-break-after">
+        <div class="page-meta no-print">
+          <span>1페이지 · 표준근로계약서</span>
+          <span class="zoom-badge">100%</span>
+        </div>
+        <div class="a4-viewport">
+          <div class="a4-scale-wrapper">
+            <article class="a4-paper a4-contract">
+              <div class="doc-title-box">
+                <h1>표준근로계약서</h1>
+              </div>
+
+              <p class="doc-intro">
+                <span id="doc-intro-biz" class="doc-underline" style="min-width:150px;">이마트24 이태원제일점</span>
+                (이하 “사업주”라 함)과(와)
+                <span id="doc-intro-emp" class="doc-underline" style="min-width:92px;"></span>
+                (이하 “근로자”라 함)은<br />
+                다음과 같이 근로계약을 체결한다.
+              </p>
+
+              <div class="doc-clauses">
+                <div>
+                  <div>1. 근로계약기간 : <span id="doc-start-date"></span>부터 <span id="doc-end-date"></span></div>
+                  <div id="doc-probation-row" class="doc-sub"><div>- <span id="doc-probation-text">3개월은 수습기간이며, 급여는 차감하지 않고 지급합니다.</span></div></div>
+                </div>
+
+                <div>2. 근 무 장 소 : <span id="doc-biz-place">이마트24 이태원제일점 매장</span></div>
+                <div>3. 업무의 내용 : <span id="doc-biz-duties">계산, 매장관리, 물품정리</span></div>
+                <div>
+                  4. 소정근로시간 :
+                  <span id="doc-work-start" class="doc-underline" style="min-width:34px;">06</span> 시부터
+                  <span id="doc-work-end" class="doc-underline" style="min-width:34px;">12</span> 시까지
+                  <span id="doc-break-wrap">(휴게시간 : <span id="doc-break-time">09시 ~ 10시</span>)</span>
+                </div>
+                <div>5. 근무일/휴일 : <span id="doc-work-days">매주 토,일요일 2일 근무</span></div>
+
+                <div>
+                  <div>6. 임 &nbsp;금</div>
+                  <div class="doc-sub">
+                    <div>- 월(일, 시간)급 : <span id="doc-wage" class="doc-underline" style="min-width:105px;">10,500원</span></div>
+                    <div>
+                      - 상여금 : 있음 ( <span id="doc-bonus-yes" style="display:inline-block;width:14px;text-align:center;"></span> )
+                      <span id="doc-bonus-amt" class="doc-underline" style="min-width:150px;"></span>원, &nbsp;없음 ( <span id="doc-bonus-no" style="display:inline-block;width:14px;text-align:center;">O</span> )
+                    </div>
+                    <div>
+                      - 기타급여(제수당 등) : 있음 ( <span id="doc-other-yes" style="display:inline-block;width:14px;text-align:center;"></span> ), &nbsp;&nbsp;없음 ( <span id="doc-other-no" style="display:inline-block;width:14px;text-align:center;">O</span> )
+                    </div>
+                    <div class="doc-sub-2">
+                      <div>· <span id="doc-other-1" class="doc-underline" style="min-width:170px;"></span>원, &nbsp;&nbsp;&nbsp;<span id="doc-other-2" class="doc-underline" style="min-width:170px;"></span>원</div>
+                      <div>· <span id="doc-other-3" class="doc-underline" style="min-width:170px;"></span>원, &nbsp;&nbsp;&nbsp;<span id="doc-other-4" class="doc-underline" style="min-width:170px;"></span>원</div>
+                    </div>
+                    <div>
+                      - 임금지급일 : <span id="doc-pay-cycle">매월</span>(매주 또는 매일)
+                      <span id="doc-pay-day" class="doc-underline" style="min-width:56px;">말 일</span>(휴일의 경우는 익일 지급)
+                    </div>
+                    <div>
+                      - 지급방법 : 근로자에게 직접지급( <span id="doc-method-direct" style="display:inline-block;width:14px;text-align:center;"></span> ), 근로자 명의 예금통장에 입금( <span id="doc-method-bank" style="display:inline-block;width:14px;text-align:center;">O</span> )
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div>7. 연차유급휴가</div>
+                  <div class="doc-sub"><div>- 연차유급휴가는 근로기준법에서 정하는 바에 따라 부여함</div></div>
+                </div>
+
+                <div>
+                  <div>8. 사회보험 적용여부(해당란에 체크)</div>
+                  <div class="doc-ins-row">
+                    <span><span id="doc-ins-emp">■</span> 고용보험</span>
+                    <span><span id="doc-ins-ind">■</span> 산재보험</span>
+                    <span><span id="doc-ins-pen">□</span> 국민연금</span>
+                    <span><span id="doc-ins-hlth">□</span> 건강보험</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div>9. 근로계약서 교부</div>
+                  <div class="doc-sub">
+                    <div>- 사업주는 근로계약을 체결함과 동시에 본 계약서를 사본하여 근로자의 교부<br />&nbsp;&nbsp;요구와 관계없이 교부함(근로기준법 제17조 이행)</div>
+                  </div>
+                </div>
+
+                <div>
+                  <div>10. 기 &nbsp;타</div>
+                  <div class="doc-sub"><div>- 이 계약에 정함이 없는 사항은 근로기준법령에 의함</div></div>
+                </div>
+              </div>
+
+              <div class="doc-date-right"><span id="doc-sign-date"></span></div>
+
+              <!-- Employer Block -->
+              <div class="doc-party-block">
+                <div class="doc-party-label">(사업주)</div>
+                <div class="doc-party-body">
+                  <div>사업체명 : <span id="doc-biz-name">이마트24 이태원제일점</span> (전화 : <span id="doc-biz-phone">010-2000-0264</span> )</div>
+                  <div>주 &nbsp;&nbsp;&nbsp;소 : <span id="doc-biz-address">서울시 용산구 이태원로 227</span></div>
+                  <div class="doc-sign-row">
+                    <span>대 표 자 : &nbsp;&nbsp;&nbsp;<span id="doc-biz-rep">오 동 주</span></span>
+                    <span class="sig-hotspot" data-jump="employer" title="클릭하여 사업주 서명">
+                      <span style="letter-spacing:0.15em;">(서명)</span>
+                      <img id="img-sig-employer" class="sig-overlay hidden" alt="사업주 서명" />
+                      <img id="img-stamp-employer" class="sig-overlay hidden" alt="사업주 직인" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Worker Block -->
+              <div class="doc-party-block">
+                <div class="doc-party-label">(근로자)</div>
+                <div class="doc-party-body">
+                  <div>주 &nbsp;&nbsp;&nbsp;소 : <span id="doc-emp-address"></span></div>
+                  <div>주민번호 : <span id="doc-emp-rrn"></span></div>
+                  <div>연 락 처 : <span id="doc-emp-phone"></span></div>
+                  <div class="doc-sign-row">
+                    <span>성 &nbsp;&nbsp;&nbsp;명 : &nbsp;&nbsp;&nbsp;<span id="doc-emp-name"></span></span>
+                    <span class="sig-hotspot" data-jump="employee" title="클릭하여 근로자 서명">
+                      <span style="letter-spacing:0.15em;">(서명)</span>
+                      <img id="img-sig-employee" class="sig-overlay hidden" alt="근로자 서명" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CCTV Consent -->
+              <div class="doc-cctv">
+                <div>※ 근로자는 담당 근무시간에 도난, 고객클레임, 파손 등의 특이사항 발생 시 정확한 정황을 판단</div>
+                <div class="doc-cctv-line2">
+                  <span>하기 위해 사업주가 CCTV의 녹화내용을 확인하고 이용함에 동의합니다.</span>
+                  <span class="sig-hotspot" data-jump="cctv" title="클릭하여 CCTV 동의 서명" style="white-space:nowrap;">
+                    <span style="letter-spacing:0.2em;">( 서명 )</span>
+                    <img id="img-sig-cctv" class="sig-overlay hidden" alt="CCTV 서명" />
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 2: 근로계약서 교부 수령증 -->
+      <div id="page-receipt" class="page-block">
+        <div class="page-meta no-print">
+          <span>2페이지 · 근로계약서 교부 수령증</span>
+          <span class="zoom-badge">100%</span>
+        </div>
+        <div class="a4-viewport">
+          <div class="a4-scale-wrapper">
+            <article class="a4-paper a4-receipt">
+              <h1 class="receipt-title">근로계약서 교부 수령증</h1>
+
+              <div class="receipt-body">
+                본인은 &nbsp;<span id="doc-receipt-contract-date"></span> &nbsp;사업주와 함께<br />
+                근로계약서 2부를 동일하게 작성하여<br />
+                각자 날인 후 1부를 정상적으로 교부(수령)<br />
+                받았음을 확인합니다.
+              </div>
+
+              <div class="receipt-footer">
+                <div id="doc-receipt-date" class="receipt-date"></div>
+                <div class="receipt-sign-line">
+                  <span>수령인 : &nbsp;&nbsp;</span>
+                  <span id="doc-receipt-name" style="display:inline-block; min-width:90px; text-align:center;"></span>
+                  <span class="sig-hotspot" data-jump="receipt" title="클릭하여 수령인 서명" style="margin-left:6px;">
+                    <span id="doc-receipt-sign-label">(서명)</span>
+                    <img id="img-sig-receipt" class="sig-overlay-lg hidden" alt="수령인 서명" />
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Action Bar (Mobile) -->
+  <div class="mobile-bottom-bar no-print">
+    <div class="mobile-bottom-grid">
+      <button type="button" class="btn btn-emerald" data-action="export-image">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span>A4 이미지 저장</span>
+      </button>
+      <button type="button" class="btn btn-primary" data-action="print">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span>A4 인쇄 / PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Offline A4 PNG Image Export Modal -->
+  <div id="image-modal" class="image-modal hidden no-print">
+    <div class="image-modal-header">
+      <strong style="font-size:14px;">A4 고화질 이미지 (1240 × 1754 px)</strong>
+      <button id="btn-close-img-modal" type="button" class="btn btn-secondary btn-sm" style="background:#1e293b; color:#fff; border-color:#334155;">닫기</button>
+    </div>
+    <div class="image-modal-banner">
+      아이폰에서는 아래 이미지를 <strong>길게 눌러 [사진에 저장]</strong>할 수 있습니다.
+    </div>
+    <div id="image-modal-list" class="image-modal-list"></div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden no-print">
+    <div class="modal-card">
+      <h3>모든 입력과 서명을 초기화할까요?</h3>
+      <p>작성 중인 근로자 정보와 서명·직인이 모두 지워지고 기본값으로 되돌아갑니다.</p>
+      <div class="modal-actions">
+        <button id="btn-reset-cancel" type="button" class="btn btn-secondary btn-sm">취소</button>
+        <button id="btn-reset-confirm" type="button" class="btn btn-danger btn-sm">초기화하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print">알림</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+       * 1. State & Element References
+       * ========================================================================= */
+      let currentStep = 1;
+      let isAllView = false;
+      const totalSteps = 5;
+      const stepTitles = {
+        1: '근로자 인적사항',
+        2: '계약기간 및 근무조건',
+        3: '임금 및 사회보험',
+        4: '사업주 정보',
+        5: '전자서명 및 저장'
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      const inputs = {
+        empName: el('emp-name'),
+        receiptNameSpacing: el('receipt-name-spacing'),
+        empPhone: el('emp-phone'),
+        empRrn: el('emp-rrn'),
+        empAddress: el('emp-address'),
+
+        contractStart: el('contract-start'),
+        contractEnd: el('contract-end'),
+        includeProbation: el('include-probation'),
+        probationText: el('probation-text'),
+        bizPlace: el('biz-place'),
+        bizDuties: el('biz-duties'),
+        workStart: el('work-start'),
+        workEnd: el('work-end'),
+        breakTime: el('break-time'),
+        noBreak: el('no-break'),
+        workDays: el('work-days'),
+
+        wageAmount: el('wage-amount'),
+        bonusAmount: el('bonus-amount'),
+        other1: el('other-1'),
+        other2: el('other-2'),
+        other3: el('other-3'),
+        other4: el('other-4'),
+        payCycle: el('pay-cycle'),
+        payDay: el('pay-day'),
+        insEmp: el('ins-emp'),
+        insInd: el('ins-ind'),
+        insPen: el('ins-pen'),
+        insHlth: el('ins-hlth'),
+        receiptSignLabel: el('receipt-sign-label'),
+
+        bizName: el('biz-name'),
+        bizPhone: el('biz-phone'),
+        bizRep: el('biz-rep'),
+        bizAddress: el('biz-address'),
+        signDate: el('sign-date'),
+        receiptDate: el('receipt-date'),
+
+        syncWorkerSig: el('sync-worker-sig'),
+        scopeTop: el('scope-top'),
+        scopeStep5: el('scope-step5')
+      };
+
+      const sigData = {
+        employer: '',
+        stamp: '',
+        employee: '',
+        cctv: '',
+        receipt: ''
+      };
+
+      /* =========================================================================
+       * 2. High-DPI Signature Pad Controller
+       * ========================================================================= */
+      class SignaturePad {
+        constructor(key, canvasId, hintId) {
+          this.key = key;
+          this.canvas = el(canvasId);
+          this.hint = el(hintId);
+          this.ctx = this.canvas.getContext('2d');
+          this.isDrawing = false;
+          this.hasInk = false;
+          this.lastPt = null;
+          this.initSize();
+          this.bind();
+        }
+
+        initSize() {
+          const rect = this.canvas.getBoundingClientRect();
+          const cssW = rect.width > 0 ? rect.width : 320;
+          const cssH = rect.height > 0 ? rect.height : 130;
+          const dpr = Math.max(window.devicePixelRatio || 1, 2);
+          const backup = this.hasInk ? this.canvas.toDataURL('image/png') : null;
+
+          this.canvas.width = Math.round(cssW * dpr);
+          this.canvas.height = Math.round(cssH * dpr);
+          this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+          this.ctx.scale(dpr, dpr);
+          this.ctx.lineCap = 'round';
+          this.ctx.lineJoin = 'round';
+          this.ctx.strokeStyle = '#111111';
+          this.ctx.lineWidth = 2.4;
+
+          if (backup) {
+            const img = new Image();
+            img.onload = () => this.ctx.drawImage(img, 0, 0, cssW, cssH);
+            img.src = backup;
+          }
+        }
+
+        getPoint(e) {
+          const rect = this.canvas.getBoundingClientRect();
+          const cx = e.touches ? e.touches[0].clientX : e.clientX;
+          const cy = e.touches ? e.touches[0].clientY : e.clientY;
+          return { x: cx - rect.left, y: cy - rect.top };
+        }
+
+        bind() {
+          const start = (e) => {
+            e.preventDefault();
+            this.isDrawing = true;
+            this.hasInk = true;
+            if (this.hint) this.hint.classList.add('hidden');
+            const pt = this.getPoint(e);
+            this.lastPt = pt;
+            this.ctx.beginPath();
+            this.ctx.arc(pt.x, pt.y, 1.2, 0, Math.PI * 2);
+            this.ctx.fillStyle = '#111111';
+            this.ctx.fill();
+          };
+
+          const move = (e) => {
+            if (!this.isDrawing) return;
+            e.preventDefault();
+            const pt = this.getPoint(e);
+            this.ctx.beginPath();
+            this.ctx.moveTo(this.lastPt.x, this.lastPt.y);
+            this.ctx.lineTo(pt.x, pt.y);
+            this.ctx.stroke();
+            this.lastPt = pt;
+          };
+
+          const end = () => {
+            if (!this.isDrawing) return;
+            this.isDrawing = false;
+            this.lastPt = null;
+            sigData[this.key] = this.hasInk ? this.canvas.toDataURL('image/png') : '';
+            applySignatures();
+          };
+
+          this.canvas.addEventListener('mousedown', start);
+          window.addEventListener('mousemove', move);
+          window.addEventListener('mouseup', end);
+          this.canvas.addEventListener('touchstart', start, { passive: false });
+          this.canvas.addEventListener('touchmove', move, { passive: false });
+          this.canvas.addEventListener('touchend', end);
+        }
+
+        clear() {
+          const rect = this.canvas.getBoundingClientRect();
+          const cssW = rect.width > 0 ? rect.width : 320;
+          const cssH = rect.height > 0 ? rect.height : 130;
+          this.ctx.clearRect(0, 0, cssW, cssH);
+          this.hasInk = false;
+          if (this.hint) this.hint.classList.remove('hidden');
+          sigData[this.key] = '';
+          applySignatures();
+        }
+      }
+
+      const pads = {};
+
+      function applySignatures() {
+        const setImg = (id, url) => {
+          const img = el(id);
+          if (!img) return;
+          if (url) {
+            img.src = url;
+            img.classList.remove('hidden');
+          } else {
+            img.removeAttribute('src');
+            img.classList.add('hidden');
+          }
+        };
+
+        setImg('img-sig-employer', sigData.employer);
+        setImg('img-stamp-employer', sigData.stamp);
+        setImg('img-sig-employee', sigData.employee);
+
+        if (inputs.syncWorkerSig.checked) {
+          setImg('img-sig-cctv', sigData.employee);
+          setImg('img-sig-receipt', sigData.employee);
+        } else {
+          setImg('img-sig-cctv', sigData.cctv);
+          setImg('img-sig-receipt', sigData.receipt);
+        }
+      }
+
+      /* =========================================================================
+       * 3. Formatting Helpers
+       * ========================================================================= */
+      function formatPhone(v) {
+        const d = v.replace(/\D/g, '').slice(0, 11);
+        if (d.length <= 3) return d;
+        if (d.length <= 7) return `${d.slice(0, 3)}-${d.slice(3)}`;
+        return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+      }
+
+      function formatRrn(v) {
+        const d = v.replace(/\D/g, '').slice(0, 13);
+        if (d.length <= 6) return d;
+        return `${d.slice(0, 6)}-${d.slice(6)}`;
+      }
+
+      function formatComma(v) {
+        const d = v.replace(/\D/g, '');
+        return d ? Number(d).toLocaleString('ko-KR') : '';
+      }
+
+      function toIsoDate(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function calcOneYearEnd(startIso) {
+        if (!startIso) return '';
+        const [y, m, d] = startIso.split('-').map(Number);
+        return toIsoDate(new Date(y + 1, m - 1, d - 1));
+      }
+
+      function formatKoreanDate(iso) {
+        if (!iso) return '20  년   월   일';
+        const p = iso.split('-');
+        return p.length === 3 ? `${p[0]}년 ${p[1]}월 ${p[2]}일` : '20  년   월   일';
+      }
+
+      function formatSpacedName(raw, spaced) {
+        const t = raw.trim();
+        if (!t) return '';
+        return spaced ? t.replace(/\s+/g, '').split('').join(' ') : t;
+      }
+
+      /* =========================================================================
+       * 4. Live Preview Sync
+       * ========================================================================= */
+      function getRadioVal(name, fallback) {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        return checked ? checked.value : fallback;
+      }
+
+      function updatePreview() {
+        const bizName = inputs.bizName.value.trim();
+        const empName = inputs.empName.value.trim();
+
+        el('doc-intro-biz').textContent = bizName;
+        el('doc-intro-emp').textContent = empName;
+        el('doc-biz-name').textContent = bizName;
+        el('doc-emp-name').textContent = empName;
+        el('doc-receipt-name').textContent = formatSpacedName(empName, inputs.receiptNameSpacing.checked);
+        el('doc-receipt-sign-label').textContent = inputs.receiptSignLabel.value;
+
+        el('doc-start-date').textContent = formatKoreanDate(inputs.contractStart.value);
+        el('doc-end-date').textContent = formatKoreanDate(inputs.contractEnd.value);
+        el('doc-sign-date').textContent = formatKoreanDate(inputs.signDate.value);
+        el('doc-receipt-contract-date').textContent = formatKoreanDate(inputs.signDate.value);
+        el('doc-receipt-date').textContent = formatKoreanDate(inputs.receiptDate.value);
+
+        if (inputs.includeProbation.checked && inputs.probationText.value.trim()) {
+          el('doc-probation-row').classList.remove('hidden');
+          el('doc-probation-text').textContent = inputs.probationText.value.trim();
+        } else {
+          el('doc-probation-row').classList.add('hidden');
+        }
+
+        el('doc-biz-place').textContent = inputs.bizPlace.value.trim();
+        el('doc-biz-duties').textContent = inputs.bizDuties.value.trim();
+        el('doc-work-start').textContent = inputs.workStart.value.trim();
+        el('doc-work-end').textContent = inputs.workEnd.value.trim();
+
+        if (inputs.noBreak.checked) {
+          el('doc-break-wrap').classList.add('hidden');
+        } else {
+          el('doc-break-wrap').classList.remove('hidden');
+          el('doc-break-time').textContent = inputs.breakTime.value.trim() || '없음';
+        }
+        el('doc-work-days').textContent = inputs.workDays.value.trim();
+
+        const wage = inputs.wageAmount.value.trim();
+        el('doc-wage').textContent = wage ? `${wage}원` : '원';
+
+        const bonusType = getRadioVal('bonus-type', 'none');
+        el('doc-bonus-yes').textContent = bonusType === 'yes' ? 'O' : '';
+        el('doc-bonus-no').textContent = bonusType === 'none' ? 'O' : '';
+        el('doc-bonus-amt').textContent = bonusType === 'yes' ? inputs.bonusAmount.value.trim() : '';
+
+        const otherType = getRadioVal('other-type', 'none');
+        el('doc-other-yes').textContent = otherType === 'yes' ? 'O' : '';
+        el('doc-other-no').textContent = otherType === 'none' ? 'O' : '';
+        el('doc-other-1').textContent = otherType === 'yes' ? inputs.other1.value.trim() : '';
+        el('doc-other-2').textContent = otherType === 'yes' ? inputs.other2.value.trim() : '';
+        el('doc-other-3').textContent = otherType === 'yes' ? inputs.other3.value.trim() : '';
+        el('doc-other-4').textContent = otherType === 'yes' ? inputs.other4.value.trim() : '';
+
+        el('doc-pay-cycle').textContent = inputs.payCycle.value.trim() || '매월';
+        el('doc-pay-day').textContent = inputs.payDay.value.trim();
+
+        const payMethod = getRadioVal('pay-method', 'bank');
+        el('doc-method-direct').textContent = payMethod === 'direct' ? 'O' : '';
+        el('doc-method-bank').textContent = payMethod === 'bank' ? 'O' : '';
+
+        el('doc-ins-emp').textContent = inputs.insEmp.checked ? '■' : '□';
+        el('doc-ins-ind').textContent = inputs.insInd.checked ? '■' : '□';
+        el('doc-ins-pen').textContent = inputs.insPen.checked ? '■' : '□';
+        el('doc-ins-hlth').textContent = inputs.insHlth.checked ? '■' : '□';
+
+        el('doc-biz-phone').textContent = inputs.bizPhone.value.trim();
+        el('doc-biz-address').textContent = inputs.bizAddress.value.trim();
+        el('doc-biz-rep').textContent = inputs.bizRep.value.trim();
+
+        el('doc-emp-address').textContent = inputs.empAddress.value.trim();
+        el('doc-emp-rrn').textContent = inputs.empRrn.value.trim();
+        el('doc-emp-phone').textContent = inputs.empPhone.value.trim();
+      }
+
+      /* =========================================================================
+       * 5. Scope & Responsive Preview Scaling
+       * ========================================================================= */
+      function syncScope(val) {
+        inputs.scopeTop.value = val;
+        inputs.scopeStep5.value = val;
+
+        const p1 = el('page-contract');
+        const p2 = el('page-receipt');
+        if (val === 'both') {
+          p1.classList.remove('hidden', 'print-hidden');
+          p1.classList.add('page-break-after');
+          p2.classList.remove('hidden', 'print-hidden');
+        } else if (val === 'contract') {
+          p1.classList.remove('hidden', 'print-hidden', 'page-break-after');
+          p2.classList.add('hidden', 'print-hidden');
+        } else {
+          p1.classList.add('hidden', 'print-hidden');
+          p1.classList.remove('page-break-after');
+          p2.classList.remove('hidden', 'print-hidden');
+        }
+        scalePreviews();
+      }
+
+      function scalePreviews() {
+        const a4W = 794;
+        const a4H = 1123;
+        document.querySelectorAll('.page-block').forEach((block) => {
+          if (block.classList.contains('hidden')) return;
+          const vp = block.querySelector('.a4-viewport');
+          const wrap = block.querySelector('.a4-scale-wrapper');
+          const paper = block.querySelector('.a4-paper');
+          const badge = block.querySelector('.zoom-badge');
+          if (!vp || !wrap || !paper) return;
+
+          const avail = vp.clientWidth - 4;
+          if (avail <= 0) return;
+          const scale = Math.min(1, avail / a4W);
+          paper.style.transform = `scale(${scale})`;
+          wrap.style.width = `${Math.round(a4W * scale)}px`;
+          wrap.style.height = `${Math.round(a4H * scale)}px`;
+          if (badge) badge.textContent = `${Math.round(scale * 100)}%`;
+        });
+      }
+
+      /* =========================================================================
+       * 6. Pure Vanilla JS Offline A4 PNG Image Generator (1240 x 1754 px, 150 DPI)
+       * ========================================================================= */
+      function loadImage(src) {
+        return new Promise((resolve) => {
+          if (!src) return resolve(null);
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      }
+
+      function drawCenteredImage(ctx, img, cx, cy, maxW, maxH) {
+        if (!img) return;
+        const ratio = Math.min(maxW / img.width, maxH / img.height);
+        const w = img.width * ratio;
+        const h = img.height * ratio;
+        ctx.save();
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
+        ctx.restore();
+      }
+
+      function drawUnderlinedText(ctx, text, x, y, minWidth) {
+        const str = text || '';
+        const tw = ctx.measureText(str).width;
+        const w = Math.max(minWidth, tw + 16);
+        if (str) {
+          ctx.fillText(str, x + (w - tw) / 2, y);
+        }
+        ctx.beginPath();
+        ctx.moveTo(x, y + 5);
+        ctx.lineTo(x + w, y + 5);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#111111';
+        ctx.stroke();
+        return x + w;
+      }
+
+      async function renderContractCanvas() {
+        const W = 1240, H = 1754;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // White paper background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#111111';
+        ctx.strokeStyle = '#111111';
+        ctx.textBaseline = 'alphabetic';
+
+        const serif = '"AppleMyungjo", "Batang", "바탕", "NanumMyeongjo", Georgia, serif';
+        const mx = 108;
+
+        // Title Box
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(mx + 34, 78, W - (mx + 34) * 2, 72);
+        ctx.font = `700 33px ${serif}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('표  준  근  로  계  약  서', W / 2, 126);
+
+        // Intro
+        ctx.textAlign = 'left';
+        ctx.font = `400 21px ${serif}`;
+        let y = 198;
+        let x = mx;
+        x = drawUnderlinedText(ctx, inputs.bizName.value.trim(), x, y, 230);
+        const s1 = ' (이하 “사업주”라 함)과(와) ';
+        ctx.fillText(s1, x, y);
+        x += ctx.measureText(s1).width;
+        x = drawUnderlinedText(ctx, inputs.empName.value.trim(), x, y, 145);
+        ctx.fillText(' (이하 “근로자”라 함)은', x, y);
+        y += 36;
+        ctx.fillText('다음과 같이 근로계약을 체결한다.', mx, y);
+
+        // Clauses
+        const lh = 34;
+        y += 46;
+
+        // 1. Contract Period
+        ctx.fillText(
+          `1. 근로계약기간 :  ${formatKoreanDate(inputs.contractStart.value)}부터  ${formatKoreanDate(inputs.contractEnd.value)}`,
+          mx, y
+        );
+        y += lh;
+        if (inputs.includeProbation.checked && inputs.probationText.value.trim()) {
+          ctx.fillText(`- ${inputs.probationText.value.trim()}`, mx + 28, y);
+          y += lh;
+        }
+
+        // 2 & 3
+        ctx.fillText(`2. 근 무 장 소 :  ${inputs.bizPlace.value.trim()}`, mx, y);
+        y += lh;
+        ctx.fillText(`3. 업무의 내용 :  ${inputs.bizDuties.value.trim()}`, mx, y);
+        y += lh;
+
+        // 4. Working hours
+        x = mx;
+        const t4 = '4. 소정근로시간 :  ';
+        ctx.fillText(t4, x, y);
+        x += ctx.measureText(t4).width;
+        x = drawUnderlinedText(ctx, inputs.workStart.value.trim(), x, y, 54);
+        const t4b = ' 시부터 ';
+        ctx.fillText(t4b, x, y);
+        x += ctx.measureText(t4b).width;
+        x = drawUnderlinedText(ctx, inputs.workEnd.value.trim(), x, y, 54);
+        const breakStr = inputs.noBreak.checked ? '' : ` (휴게시간 : ${inputs.breakTime.value.trim() || '없음'})`;
+        ctx.fillText(` 시까지${breakStr}`, x, y);
+        y += lh;
+
+        // 5. Work days
+        ctx.fillText(`5. 근무일/휴일 :  ${inputs.workDays.value.trim()}`, mx, y);
+        y += lh;
+
+        // 6. Wages
+        ctx.fillText('6. 임   금', mx, y);
+        y += lh;
+
+        x = mx + 28;
+        const tw1 = '- 월(일, 시간)급 :  ';
+        ctx.fillText(tw1, x, y);
+        x += ctx.measureText(tw1).width;
+        const wageVal = inputs.wageAmount.value.trim();
+        drawUnderlinedText(ctx, wageVal ? `${wageVal}원` : '원', x, y, 165);
+        y += lh;
+
+        const bType = getRadioVal('bonus-type', 'none');
+        x = mx + 28;
+        const tb1 = `- 상여금 : 있음 ( ${bType === 'yes' ? 'O' : '  '} ) `;
+        ctx.fillText(tb1, x, y);
+        x += ctx.measureText(tb1).width;
+        x = drawUnderlinedText(ctx, bType === 'yes' ? inputs.bonusAmount.value.trim() : '', x, y, 220);
+        ctx.fillText(`원,   없음 ( ${bType === 'none' ? 'O' : '  '} )`, x, y);
+        y += lh;
+
+        const oType = getRadioVal('other-type', 'none');
+        ctx.fillText(
+          `- 기타급여(제수당 등) : 있음 ( ${oType === 'yes' ? 'O' : '  '} ),    없음 ( ${oType === 'none' ? 'O' : '  '} )`,
+          mx + 28, y
+        );
+        y += lh;
+
+        // Other pay lines
+        x = mx + 48;
+        ctx.fillText('· ', x, y);
+        x += 20;
+        x = drawUnderlinedText(ctx, oType === 'yes' ? inputs.other1.value.trim() : '', x, y, 250);
+        ctx.fillText('원,     ', x, y);
+        x += 70;
+        x = drawUnderlinedText(ctx, oType === 'yes' ? inputs.other2.value.trim() : '', x, y, 250);
+        ctx.fillText('원', x, y);
+        y += lh;
+
+        x = mx + 48;
+        ctx.fillText('· ', x, y);
+        x += 20;
+        x = drawUnderlinedText(ctx, oType === 'yes' ? inputs.other3.value.trim() : '', x, y, 250);
+        ctx.fillText('원,     ', x, y);
+        x += 70;
+        x = drawUnderlinedText(ctx, oType === 'yes' ? inputs.other4.value.trim() : '', x, y, 250);
+        ctx.fillText('원', x, y);
+        y += lh;
+
+        x = mx + 28;
+        const tp1 = `- 임금지급일 : ${inputs.payCycle.value.trim() || '매월'}(매주 또는 매일)  `;
+        ctx.fillText(tp1, x, y);
+        x += ctx.measureText(tp1).width;
+        x = drawUnderlinedText(ctx, inputs.payDay.value.trim(), x, y, 90);
+        ctx.fillText('(휴일의 경우는 익일 지급)', x, y);
+        y += lh;
+
+        const pm = getRadioVal('pay-method', 'bank');
+        ctx.fillText(
+          `- 지급방법 : 근로자에게 직접지급( ${pm === 'direct' ? 'O' : '  '} ), 근로자 명의 예금통장에 입금( ${pm === 'bank' ? 'O' : '  '} )`,
+          mx + 28, y
+        );
+        y += lh + 4;
+
+        // 7. Annual leave
+        ctx.fillText('7. 연차유급휴가', mx, y);
+        y += lh;
+        ctx.fillText('- 연차유급휴가는 근로기준법에서 정하는 바에 따라 부여함', mx + 28, y);
+        y += lh + 4;
+
+        // 8. Social insurance
+        ctx.fillText('8. 사회보험 적용여부(해당란에 체크)', mx, y);
+        y += lh;
+        const insLine = `${inputs.insEmp.checked ? '■' : '□'} 고용보험    ${inputs.insInd.checked ? '■' : '□'} 산재보험    ${inputs.insPen.checked ? '■' : '□'} 국민연금    ${inputs.insHlth.checked ? '■' : '□'} 건강보험`;
+        ctx.fillText(insLine, mx + 28, y);
+        y += lh + 4;
+
+        // 9. Delivery
+        ctx.fillText('9. 근로계약서 교부', mx, y);
+        y += lh;
+        ctx.fillText('- 사업주는 근로계약을 체결함과 동시에 본 계약서를 사본하여 근로자의 교부', mx + 28, y);
+        y += 30;
+        ctx.fillText('  요구와 관계없이 교부함(근로기준법 제17조 이행)', mx + 28, y);
+        y += lh + 4;
+
+        // 10. Misc
+        ctx.fillText('10. 기   타', mx, y);
+        y += lh;
+        ctx.fillText('- 이 계약에 정함이 없는 사항은 근로기준법령에 의함', mx + 28, y);
+        y += 50;
+
+        // Contract date
+        ctx.textAlign = 'right';
+        ctx.fillText(formatKoreanDate(inputs.signDate.value), W - mx - 24, y);
+        ctx.textAlign = 'left';
+        y += 44;
+
+        // Load signature & stamp images
+        const [imgEmp, imgStamp, imgWorker, imgCctv] = await Promise.all([
+          loadImage(sigData.employer),
+          loadImage(sigData.stamp),
+          loadImage(sigData.employee),
+          loadImage(inputs.syncWorkerSig.checked ? sigData.employee : sigData.cctv)
+        ]);
+
+        // Employer block
+        const partyX = mx + 112;
+        ctx.fillText('(사업주)', mx, y);
+        ctx.fillText(`사업체명 : ${inputs.bizName.value.trim()} (전화 : ${inputs.bizPhone.value.trim()} )`, partyX, y);
+        y += 34;
+        ctx.fillText(`주     소 : ${inputs.bizAddress.value.trim()}`, partyX, y);
+        y += 34;
+        ctx.fillText(`대 표 자 :     ${inputs.bizRep.value.trim()}`, partyX, y);
+        ctx.fillText('( 서 명 )', partyX + 490, y);
+        drawCenteredImage(ctx, imgEmp, partyX + 530, y - 6, 175, 82);
+        drawCenteredImage(ctx, imgStamp, partyX + 530, y - 6, 110, 110);
+        y += 48;
+
+        // Worker block
+        ctx.fillText('(근로자)', mx, y);
+        ctx.fillText(`주     소 : ${inputs.empAddress.value.trim()}`, partyX, y);
+        y += 34;
+        ctx.fillText(`주민번호 : ${inputs.empRrn.value.trim()}`, partyX, y);
+        y += 34;
+        ctx.fillText(`연 락 처 : ${inputs.empPhone.value.trim()}`, partyX, y);
+        y += 34;
+        ctx.fillText(`성     명 :     ${inputs.empName.value.trim()}`, partyX, y);
+        ctx.fillText('( 서 명 )', partyX + 490, y);
+        drawCenteredImage(ctx, imgWorker, partyX + 530, y - 6, 175, 82);
+        y += 52;
+
+        // CCTV consent
+        ctx.font = `400 18.5px ${serif}`;
+        ctx.fillText('※ 근로자는 담당 근무시간에 도난, 고객클레임, 파손 등의 특이사항 발생 시 정확한 정황을 판단', mx, y);
+        y += 30;
+        ctx.fillText('하기 위해 사업주가 CCTV의 녹화내용을 확인하고 이용함에 동의합니다.', mx + 22, y);
+        ctx.fillText('( 서 명 )', W - mx - 108, y);
+        drawCenteredImage(ctx, imgCctv, W - mx - 70, y - 6, 165, 76);
+
+        return canvas;
+      }
+
+      async function renderReceiptCanvas() {
+        const W = 1240, H = 1754;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#111111';
+        ctx.textBaseline = 'alphabetic';
+
+        const serif = '"AppleMyungjo", "Batang", "바탕", "NanumMyeongjo", Georgia, serif';
+
+        // Title
+        ctx.font = `500 56px ${serif}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('근로계약서 교부 수령증', W / 2, 310);
+
+        // Body
+        ctx.textAlign = 'left';
+        ctx.font = `400 32px ${serif}`;
+        const bx = 220;
+        let y = 610;
+        const lh = 68;
+        ctx.fillText(`본인은  ${formatKoreanDate(inputs.signDate.value)}  사업주와 함께`, bx, y);
+        y += lh;
+        ctx.fillText('근로계약서 2부를 동일하게 작성하여', bx, y);
+        y += lh;
+        ctx.fillText('각자 날인 후 1부를 정상적으로 교부(수령)', bx, y);
+        y += lh;
+        ctx.fillText('받았음을 확인합니다.', bx, y);
+
+        // Date & Recipient
+        ctx.textAlign = 'right';
+        const rx = W - 220;
+        y += 280;
+        ctx.fillText(formatKoreanDate(inputs.receiptDate.value), rx - 20, y);
+
+        y += 110;
+        const spacedName = formatSpacedName(inputs.empName.value, inputs.receiptNameSpacing.checked);
+        const signLbl = inputs.receiptSignLabel.value;
+        ctx.fillText(`수령인 :   ${spacedName}   ${signLbl}`, rx, y);
+
+        const imgRec = await loadImage(inputs.syncWorkerSig.checked ? sigData.employee : sigData.receipt);
+        drawCenteredImage(ctx, imgRec, rx - 46, y - 10, 210, 96);
+
+        return canvas;
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      async function handleExportImages() {
+        const scope = inputs.scopeStep5.value || 'both';
+        const list = el('image-modal-list');
+        list.innerHTML = '';
+
+        const items = [];
+        if (scope === 'both' || scope === 'contract') {
+          items.push({ title: '1페이지 · 표준근로계약서', key: '표준근로계약서', canvas: await renderContractCanvas() });
+        }
+        if (scope === 'both' || scope === 'receipt') {
+          items.push({ title: '2페이지 · 근로계약서 교부 수령증', key: '교부수령증', canvas: await renderReceiptCanvas() });
+        }
+
+        const safeName = (inputs.empName.value.trim() || '근로자').replace(/[\\/:*?"<>|\s]+/g, '_');
+
+        for (const item of items) {
+          const dataUrl = item.canvas.toDataURL('image/png');
+          const blob = await new Promise((res) => item.canvas.toBlob(res, 'image/png'));
+          const filename = `${item.key}_${safeName}.png`;
+
+          const card = document.createElement('div');
+          card.className = 'exported-img-card';
+
+          const head = document.createElement('div');
+          head.className = 'exported-img-head';
+          head.innerHTML = `<span>${item.title}</span>`;
+
+          const btns = document.createElement('div');
+          btns.className = 'exported-img-btns';
+
+          // Share button if Web Share API supports files
+          if (navigator.share && navigator.canShare) {
+            const shareBtn = document.createElement('button');
+            shareBtn.type = 'button';
+            shareBtn.className = 'btn btn-accent btn-sm';
+            shareBtn.textContent = '공유하기';
+            shareBtn.addEventListener('click', async () => {
+              try {
+                const file = new File([blob], filename, { type: 'image/png' });
+                if (navigator.canShare({ files: [file] })) {
+                  await navigator.share({ title: filename, files: [file] });
+                } else {
+                  showToast('이 환경에서는 파일 공유가 지원되지 않습니다. 이미지를 길게 눌러 저장하세요.');
+                }
+              } catch (err) {
+                // Cancelled by user
+              }
+            });
+            btns.appendChild(shareBtn);
+          }
+
+          const dlBtn = document.createElement('button');
+          dlBtn.type = 'button';
+          dlBtn.className = 'btn btn-emerald btn-sm';
+          dlBtn.textContent = '다운로드';
+          dlBtn.addEventListener('click', () => {
+            triggerDownload(blob, filename);
+            showToast('이미지 다운로드를 시작했습니다.');
+          });
+          btns.appendChild(dlBtn);
+
+          head.appendChild(btns);
+
+          const img = document.createElement('img');
+          img.src = dataUrl;
+          img.alt = item.title;
+
+          card.appendChild(head);
+          card.appendChild(img);
+          list.appendChild(card);
+        }
+
+        el('image-modal').classList.remove('hidden');
+      }
+
+      /* =========================================================================
+       * 7. Wizard, Mobile Tabs, Clipboard & Toast
+       * ========================================================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = el('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      }
+
+      function renderWizard() {
+        for (let i = 1; i <= totalSteps; i++) {
+          el(`step-${i}`).classList.toggle('hidden', !isAllView && i !== currentStep);
+        }
+        document.querySelectorAll('.step-tab').forEach((tab) => {
+          tab.classList.toggle('active', Number(tab.dataset.step) === currentStep);
+        });
+        el('step-tabs').classList.toggle('hidden', isAllView);
+        el('wizard-footer').classList.toggle('hidden', isAllView);
+        el('btn-toggle-all').textContent = isAllView ? '단계별 입력으로' : '전체 항목 한눈에 보기';
+        el('step-indicator').textContent = isAllView
+          ? '전체 항목 한눈에 보기'
+          : `STEP ${currentStep} / ${totalSteps} · ${stepTitles[currentStep]}`;
+
+        el('btn-prev').disabled = currentStep === 1;
+        el('btn-next').textContent = currentStep === totalSteps ? 'A4 이미지 저장' : '다음 단계';
+
+        if (isAllView || currentStep === 5) {
+          requestAnimationFrame(() => Object.values(pads).forEach((p) => p.initSize()));
+        }
+      }
+
+      function setMobileView(mode) {
+        const inp = el('input-pane');
+        const pre = el('preview-pane');
+        const t1 = el('mob-tab-input');
+        const t2 = el('mob-tab-preview');
+
+        if (mode === 'preview') {
+          inp.classList.add('hidden');
+          pre.classList.add('mobile-active');
+          t1.classList.remove('active');
+          t2.classList.add('active');
+          requestAnimationFrame(scalePreviews);
+        } else {
+          inp.classList.remove('hidden');
+          pre.classList.remove('mobile-active');
+          t1.classList.add('active');
+          t2.classList.remove('active');
+          if (isAllView || currentStep === 5) {
+            requestAnimationFrame(() => Object.values(pads).forEach((p) => p.initSize()));
+          }
+        }
+      }
+
+      function jumpToPad(key) {
+        if (window.innerWidth < 1024) setMobileView('input');
+        if (!isAllView) {
+          currentStep = 5;
+          renderWizard();
+        }
+        const targetKey = (inputs.syncWorkerSig.checked && (key === 'cctv' || key === 'receipt')) ? 'employee' : key;
+        const card = el(`pad-card-${targetKey}`);
+        if (card) {
+          setTimeout(() => {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.remove('pad-highlight');
+            void card.offsetWidth;
+            card.classList.add('pad-highlight');
+          }, 80);
+        }
+      }
+
+      function copyConfirmMsg() {
+        const biz = inputs.bizName.value.trim() || '사업장';
+        const d = formatKoreanDate(inputs.signDate.value);
+        const text = `[${biz}] 첨부된 표준근로계약서(${d}) 내용을 모두 확인·동의하며 정상적으로 교부(수령)하였음을 확인합니다.`;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('카톡/문자 수령확인 문구가 복사되었습니다.');
+        } catch (e) {
+          showToast('복사에 실패했습니다.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* =========================================================================
+       * 8. Defaults & Event Binding
+       * ========================================================================= */
+      function applyDefaults() {
+        const today = toIsoDate(new Date());
+
+        inputs.empName.value = '';
+        inputs.receiptNameSpacing.checked = true;
+        inputs.empPhone.value = '';
+        inputs.empRrn.value = '';
+        inputs.empAddress.value = '';
+
+        inputs.contractStart.value = today;
+        inputs.contractEnd.value = calcOneYearEnd(today);
+        inputs.includeProbation.checked = true;
+        inputs.probationText.disabled = false;
+        inputs.probationText.value = '3개월은 수습기간이며, 급여는 차감하지 않고 지급합니다.';
+        inputs.bizPlace.value = '이마트24 이태원제일점 매장';
+        inputs.bizDuties.value = '계산, 매장관리, 물품정리';
+        inputs.workStart.value = '06';
+        inputs.workEnd.value = '12';
+        inputs.noBreak.checked = false;
+        inputs.breakTime.disabled = false;
+        inputs.breakTime.value = '09시 ~ 10시';
+        inputs.workDays.value = '매주 토,일요일 2일 근무';
+
+        inputs.wageAmount.value = '10,500';
+        document.querySelector('input[name="bonus-type"][value="none"]').checked = true;
+        inputs.bonusAmount.value = '';
+        el('bonus-wrap').classList.add('hidden');
+        document.querySelector('input[name="other-type"][value="none"]').checked = true;
+        inputs.other1.value = '';
+        inputs.other2.value = '';
+        inputs.other3.value = '';
+        inputs.other4.value = '';
+        el('other-wrap').classList.add('hidden');
+        inputs.payCycle.value = '매월';
+        inputs.payDay.value = '말 일';
+        document.querySelector('input[name="pay-method"][value="bank"]').checked = true;
+        inputs.insEmp.checked = true;
+        inputs.insInd.checked = true;
+        inputs.insPen.checked = false;
+        inputs.insHlth.checked = false;
+        inputs.receiptSignLabel.value = '(서명)';
+
+        inputs.bizName.value = '이마트24 이태원제일점';
+        inputs.bizPhone.value = '010-2000-0264';
+        inputs.bizRep.value = '오 동 주';
+        inputs.bizAddress.value = '서울시 용산구 이태원로 227';
+        inputs.signDate.value = today;
+        inputs.receiptDate.value = today;
+
+        sigData.stamp = '';
+        el('btn-stamp-remove').classList.add('hidden');
+        el('stamp-status').textContent = '등록된 직인 없음';
+
+        inputs.syncWorkerSig.checked = true;
+        el('extra-pads').classList.add('hidden');
+        Object.values(pads).forEach((p) => p.clear());
+        applySignatures();
+
+        currentStep = 1;
+        syncScope('both');
+        renderWizard();
+        updatePreview();
+      }
+
+      function bindEvents() {
+        inputs.empPhone.addEventListener('input', (e) => {
+          e.target.value = formatPhone(e.target.value);
+          updatePreview();
+        });
+        inputs.empRrn.addEventListener('input', (e) => {
+          e.target.value = formatRrn(e.target.value);
+          updatePreview();
+        });
+        [inputs.wageAmount, inputs.bonusAmount, inputs.other1, inputs.other2, inputs.other3, inputs.other4].forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            e.target.value = formatComma(e.target.value);
+            updatePreview();
+          });
+        });
+
+        inputs.contractStart.addEventListener('change', (e) => {
+          if (e.target.value) {
+            inputs.contractEnd.value = calcOneYearEnd(e.target.value);
+            inputs.signDate.value = e.target.value;
+            inputs.receiptDate.value = e.target.value;
+          }
+          updatePreview();
+        });
+
+        el('btn-today').addEventListener('click', () => {
+          const t = toIsoDate(new Date());
+          inputs.contractStart.value = t;
+          inputs.contractEnd.value = calcOneYearEnd(t);
+          inputs.signDate.value = t;
+          inputs.receiptDate.value = t;
+          updatePreview();
+        });
+
+        inputs.includeProbation.addEventListener('change', (e) => {
+          inputs.probationText.disabled = !e.target.checked;
+          updatePreview();
+        });
+        inputs.noBreak.addEventListener('change', (e) => {
+          inputs.breakTime.disabled = e.target.checked;
+          updatePreview();
+        });
+
+        document.querySelectorAll('input[name="bonus-type"]').forEach((r) => {
+          r.addEventListener('change', (e) => {
+            el('bonus-wrap').classList.toggle('hidden', e.target.value !== 'yes');
+            updatePreview();
+          });
+        });
+        document.querySelectorAll('input[name="other-type"]').forEach((r) => {
+          r.addEventListener('change', (e) => {
+            el('other-wrap').classList.toggle('hidden', e.target.value !== 'yes');
+            updatePreview();
+          });
+        });
+
+        // Stamp image upload & remove
+        el('stamp-upload').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            sigData.stamp = ev.target.result;
+            el('btn-stamp-remove').classList.remove('hidden');
+            el('stamp-status').textContent = file.name;
+            applySignatures();
+            showToast('사업주 직인이 적용되었습니다.');
+          };
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        });
+
+        el('btn-stamp-remove').addEventListener('click', () => {
+          sigData.stamp = '';
+          el('btn-stamp-remove').classList.add('hidden');
+          el('stamp-status').textContent = '등록된 직인 없음';
+          applySignatures();
+          showToast('직인이 제거되었습니다.');
+        });
+
+        // Sync worker signature
+        inputs.syncWorkerSig.addEventListener('change', (e) => {
+          el('extra-pads').classList.toggle('hidden', e.target.checked);
+          if (!e.target.checked) {
+            requestAnimationFrame(() => {
+              pads.cctv.initSize();
+              pads.receipt.initSize();
+            });
+          }
+          applySignatures();
+        });
+
+        document.querySelectorAll('[data-clear]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const k = btn.dataset.clear;
+            if (pads[k]) pads[k].clear();
+          });
+        });
+
+        document.querySelectorAll('.sig-hotspot').forEach((spot) => {
+          spot.addEventListener('click', () => jumpToPad(spot.dataset.jump));
+        });
+
+        el('contract-form').addEventListener('input', updatePreview);
+        el('contract-form').addEventListener('change', updatePreview);
+
+        inputs.scopeTop.addEventListener('change', (e) => syncScope(e.target.value));
+        inputs.scopeStep5.addEventListener('change', (e) => syncScope(e.target.value));
+
+        // Action buttons
+        document.querySelectorAll('[data-action="print"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            try {
+              window.print();
+            } catch (e) {
+              showToast('인쇄를 열 수 없습니다. [A4 이미지 저장]을 이용해 주세요.');
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-action="export-image"]').forEach((btn) => {
+          btn.addEventListener('click', handleExportImages);
+        });
+
+        document.querySelectorAll('[data-action="copy-msg"]').forEach((btn) => {
+          btn.addEventListener('click', copyConfirmMsg);
+        });
+
+        document.querySelectorAll('[data-action="reset-open"]').forEach((btn) => {
+          btn.addEventListener('click', () => el('reset-modal').classList.remove('hidden'));
+        });
+
+        el('btn-reset-cancel').addEventListener('click', () => el('reset-modal').classList.add('hidden'));
+        el('btn-reset-confirm').addEventListener('click', () => {
+          applyDefaults();
+          el('reset-modal').classList.add('hidden');
+          showToast('모든 입력과 서명이 초기화되었습니다.');
+        });
+
+        el('btn-close-img-modal').addEventListener('click', () => el('image-modal').classList.add('hidden'));
+
+        // Mobile tabs
+        el('mob-tab-input').addEventListener('click', () => setMobileView('input'));
+        el('mob-tab-preview').addEventListener('click', () => setMobileView('preview'));
+
+        // Wizard navigation
+        document.querySelectorAll('.step-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            currentStep = Number(tab.dataset.step);
+            renderWizard();
+          });
+        });
+        el('btn-prev').addEventListener('click', () => {
+          if (currentStep > 1) { currentStep--; renderWizard(); }
+        });
+        el('btn-next').addEventListener('click', () => {
+          if (currentStep < totalSteps) { currentStep++; renderWizard(); }
+          else { handleExportImages(); }
+        });
+        el('btn-toggle-all').addEventListener('click', () => {
+          isAllView = !isAllView;
+          renderWizard();
+        });
+
+        window.addEventListener('resize', () => {
+          scalePreviews();
+          if (isAllView || currentStep === 5) {
+            Object.values(pads).forEach((p) => p.initSize());
+          }
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        pads.employer = new SignaturePad('employer', 'canvas-employer', 'hint-employer');
+        pads.employee = new SignaturePad('employee', 'canvas-employee', 'hint-employee');
+        pads.cctv = new SignaturePad('cctv', 'canvas-cctv', 'hint-cctv');
+        pads.receipt = new SignaturePad('receipt', 'canvas-receipt', 'hint-receipt');
+
+        bindEvents();
+        applyDefaults();
+        scalePreviews();
+      });
+    })();
+  </script>
+</body>
+</html>
